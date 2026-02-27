@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NFC Giris</title>
+</head>
+<body style="text-align:center;background:black;color:white;font-family:sans-serif;">
+
+<h1>NFC Baglandi</h1>
+<p>Ses yukleniyor...</p>
+
+<audio id="nfcSound" autoplay>
+  <source src="https://www.youtube.com/watch?v=aceyhn3ntow.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+var audio = document.getElementById("nfcSound");
+
+window.onload = function() {
+    audio.play().catch(function(){
+        document.body.addEventListener("click", function(){
+            audio.play();
+        });
+    });
+};
+</script>
+
+</body>
+</html>
