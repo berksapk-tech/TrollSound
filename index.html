@@ -2,27 +2,39 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>NFC Giris</title>
+<title>NFC Ses</title>
 </head>
-<body style="text-align:center;background:black;color:white;font-family:sans-serif;">
+<body style="text-align:center;background:#000;color:white;font-family:sans-serif;">
 
-<h1>NFC Baglandi</h1>
-<p>Ses yukleniyor...</p>
+<h1>NFC Ses Player</h1>
 
-<audio id="nfcSound" autoplay>
-  <source src="https://www.youtube.com/watch?v=aceyhn3ntow.mp3" type="audio/mpeg">
+<button onclick="playSound()" 
+style="padding:15px 30px;font-size:20px;border-radius:10px;">
+Sesi Cal
+</button>
+
+<br><br>
+
+<button onclick="stopSound()" 
+style="padding:15px 30px;font-size:20px;border-radius:10px;">
+Durdur
+</button>
+
+<audio id="sound">
+  <source src="httpswwwyoutubecomwatchvaceyhn3ntow.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-var audio = document.getElementById("nfcSound");
+var audio = document.getElementById("sound");
 
-window.onload = function() {
-    audio.play().catch(function(){
-        document.body.addEventListener("click", function(){
-            audio.play();
-        });
-    });
-};
+function playSound(){
+    audio.play();
+}
+
+function stopSound(){
+    audio.pause();
+    audio.currentTime = 0;
+}
 </script>
 
 </body>
